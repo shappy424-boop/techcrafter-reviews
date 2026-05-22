@@ -1,0 +1,180 @@
+type WorkloadType = 
+ variant {
+   aiTraining;
+   gaming;
+   generalCreation;
+   rendering;
+   videoEditing;
+ };
+type UserId = principal;
+type Timestamp = int;
+type ReviewFilters = 
+ record {
+   category: opt ProductCategory;
+   featured: opt bool;
+   priceRange: opt PriceRange;
+   published: opt bool;
+   workloadType: opt WorkloadType;
+ };
+type Result_2 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result_1 = 
+ variant {
+   err: Error;
+   ok: BlogPostPublic;
+ };
+type Result = 
+ variant {
+   err: Error;
+   ok: ProductReviewPublic;
+ };
+type ProductSpecs = 
+ record {
+   battery: text;
+   cpu: text;
+   display: text;
+   gpu: text;
+   price: text;
+   ram: text;
+   storage: text;
+ };
+type ProductReviewPublic = 
+ record {
+   benchmarks: vec BenchmarkScore;
+   category: ProductCategory;
+   createdAt: Timestamp;
+   id: text;
+   imageUrl: opt text;
+   isFeatured: bool;
+   isPublished: bool;
+   price: nat;
+   priceRange: PriceRange;
+   proscons: vec ProCon;
+   rating: nat;
+   recommendedFor: vec WorkloadType;
+   slug: text;
+   specs: ProductSpecs;
+   summary: text;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type ProductCategory = 
+ variant {
+   gpu;
+   laptop;
+ };
+type ProCon = 
+ record {
+   sentiment: variant {
+                con;
+                pro;
+              };
+   "text": text;
+ };
+type PriceRange = 
+ variant {
+   budget;
+   flagship;
+   highEnd;
+   midRange;
+ };
+type Error = 
+ variant {
+   alreadyExists;
+   invalidInput;
+   notAuthorized;
+   notFound;
+   other: text;
+ };
+type BlogPostPublic = 
+ record {
+   authorName: text;
+   category: BlogCategory;
+   content: text;
+   createdAt: Timestamp;
+   excerpt: text;
+   id: text;
+   imageUrl: opt text;
+   isFeatured: bool;
+   isPublished: bool;
+   readTimeMinutes: nat;
+   slug: text;
+   tags: vec text;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type BlogListItem = 
+ record {
+   authorName: text;
+   category: BlogCategory;
+   createdAt: Timestamp;
+   excerpt: text;
+   id: text;
+   imageUrl: opt text;
+   isFeatured: bool;
+   isPublished: bool;
+   readTimeMinutes: nat;
+   slug: text;
+   tags: vec text;
+   title: text;
+ };
+type BlogFilters = 
+ record {
+   category: opt BlogCategory;
+   featured: opt bool;
+   published: opt bool;
+ };
+type BlogCategory = 
+ variant {
+   aiWorkflows;
+   benchmarks;
+   creatorGuides;
+   hardwareTrends;
+   news;
+ };
+type BenchmarkScore = 
+ record {
+   name: text;
+   notes: opt text;
+   score: nat;
+   unit: text;
+ };
+service : {
+  addAdmin: (userId: UserId) -> (Result_2);
+  createPost: (title: text, slug: text, excerpt: text, content: text,
+   category: BlogCategory, authorName: text, imageUrl: opt text, tags:
+   vec text, readTimeMinutes: nat) -> (Result_1);
+  createReview: (title: text, slug: text, category: ProductCategory, summary:
+   text, specs: ProductSpecs, benchmarks: vec BenchmarkScore, proscons:
+   vec ProCon, recommendedFor: vec WorkloadType, price: nat, priceRange:
+   PriceRange, imageUrl: opt text, rating: nat) -> (Result);
+  deletePost: (id: text) -> (Result_2);
+  deleteReview: (id: text) -> (Result_2);
+  getAdmins: () -> (vec UserId) query;
+  getFeaturedPosts: () -> (vec BlogListItem) query;
+  getFeaturedReviews: () -> (vec ProductReviewPublic) query;
+  getPost: (id: text) -> (opt BlogPostPublic) query;
+  getPostBySlug: (slug: text) -> (opt BlogPostPublic) query;
+  getRelatedPosts: (category: BlogCategory, excludeId: text) ->
+   (vec BlogListItem) query;
+  getReview: (id: text) -> (opt ProductReviewPublic) query;
+  getReviewBySlug: (slug: text) -> (opt ProductReviewPublic) query;
+  isAdmin: () -> (bool) query;
+  listPosts: (filters: BlogFilters) -> (vec BlogListItem) query;
+  listReviews: (filters: ReviewFilters) -> (vec ProductReviewPublic) query;
+  removeAdmin: (userId: UserId) -> (Result_2);
+  searchPosts: (searchTerm: text) -> (vec BlogListItem) query;
+  searchReviews: (searchTerm: text) -> (vec ProductReviewPublic) query;
+  updatePost: (id: text, title: text, slug: text, excerpt: text, content:
+   text, category: BlogCategory, authorName: text, imageUrl: opt text, tags:
+   vec text, readTimeMinutes: nat, isPublished: bool, isFeatured: bool) ->
+   (Result_1);
+  updateReview: (id: text, title: text, slug: text, category:
+   ProductCategory, summary: text, specs: ProductSpecs, benchmarks:
+   vec BenchmarkScore, proscons: vec ProCon, recommendedFor:
+   vec WorkloadType, price: nat, priceRange: PriceRange, imageUrl: opt text,
+   rating: nat, isPublished: bool, isFeatured: bool) -> (Result);
+}

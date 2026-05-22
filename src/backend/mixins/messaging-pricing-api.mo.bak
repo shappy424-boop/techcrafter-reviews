@@ -1,0 +1,45 @@
+// Messaging pricing API mixin
+// Exposes endpoints to read and update per-user message prices,
+// and to query the effective price for messaging a specific user.
+import MPTypes  "../types/messaging-pricing";
+import MPLib    "../lib/messaging-pricing";
+import UTypes   "../types/user";
+import Common   "../types/common";
+import Map      "mo:core/Map";
+import Principal "mo:core/Principal";
+
+mixin (
+  messagePrices : Map.Map<Common.UserId, Nat>,
+  profiles      : Map.Map<Common.UserId, UTypes.UserProfile>,
+) {
+
+  /// Get the message price a sender must pay to message the given recipient.
+  /// Returns DEFAULT_MESSAGE_PRICE_E8S if the recipient has not set a custom price.
+  /// Any caller (including anonymous) may query this — it is used to show the fee
+  /// before sending a message.
+  public shared query func getMessagePrice(recipientId : Common.UserId) : async Nat {
+    MPLib.getRecipientPrice(messagePrices, recipientId);
+  };
+
+  /// Set the caller's own message price (what others must pay to message them).
+  /// Enforces min $0.10 (10_000_000 e8s) and max $100 (10_000_000_000 e8s).
+  public shared ({ caller }) func setMessagePrice(priceE8s : Nat) : async Common.Result<(), Common.Error> {
+    if (caller.isAnonymous()) return #err(#notAuthorized);
+
+    // Caller must have a profile
+    switch (profiles.get(caller)) {
+      case null return #err(#userNotFound);
+      case (?p) {
+        if (p.isSuspended) return #err(#suspended);
+      };
+    };
+
+    switch (MPLib.validatePrice(priceE8s)) {
+      case (#err(e)) return #err(e);
+      case (#ok(validated)) {
+        messagePrices.add(caller, validated);
+        #ok(());
+      };
+    };
+  };
+};

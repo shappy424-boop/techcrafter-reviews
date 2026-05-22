@@ -1,0 +1,29 @@
+{
+  "overview": "A tech review website for AI content creators, featuring expert reviews and comparisons of high-performance laptops and GPUs, a technical blog, and an admin dashboard to manage all content. Built with a clean, dark-mode professional aesthetic.",
+  "features": [
+    "Product review catalog with filterable listings for laptops and GPUs",
+    "Detailed product pages with specs tables, benchmarks, pros/cons, and use-case recommendations",
+    "Side-by-side product comparison tool (up to 3 products)",
+    "Search across reviews and specifications",
+    "Blog with editorial posts on AI workflows, hardware trends, and creator guides",
+    "Individual blog post pages with rich text, images, and author attribution",
+    "Related posts suggestions",
+    "Admin dashboard for managing reviews and blog posts",
+    "Image uploads for products and blog posts",
+    "Mobile-responsive design with dark mode",
+    "Internet Identity authentication for admin access"
+  ],
+  "category": "tech-reviews",
+  "tags": [
+    "tech-reviews",
+    "laptops",
+    "gpus",
+    "ai",
+    "content-creators",
+    "hardware",
+    "benchmarks",
+    "blog",
+    "dark-mode"
+  ],
+  "last_updated": "2026-05-11T19:53:54.895Z"
+}

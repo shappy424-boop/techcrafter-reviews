@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.75rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0.01 260;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0.01 260;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0.01 260;
+
+    --primary: 0.45 0.2 265;
+    --primary-foreground: 0.98 0.005 265;
+
+    --secondary: 0.95 0.01 260;
+    --secondary-foreground: 0.25 0.01 260;
+    --muted: 0.95 0.01 260;
+    /* Light mode: 0.42 L provides ~4.5:1 on white background */
+    --muted-foreground: 0.42 0.01 260;
+
+    --accent: 0.45 0.2 265;
+    --accent-foreground: 0.98 0.005 265;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --success: 0.55 0.18 150;
+    --warning: 0.7 0.15 85;
+
+    --border: 0.9 0.01 260;
+    --input: 0.9 0.01 260;
+    --ring: 0.45 0.2 265;
+
+    --chart-1: 0.75 0.15 190;
+    --chart-2: 0.65 0.18 145;
+    --chart-3: 0.75 0.15 85;
+    --chart-4: 0.55 0.2 25;
+    --chart-5: 0.55 0.18 150;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0.01 260;
+    --sidebar-primary: 0.45 0.2 265;
+    --sidebar-primary-foreground: 0.98 0.005 265;
+    --sidebar-accent: 0.95 0.01 260;
+    --sidebar-accent-foreground: 0.25 0.01 260;
+    --sidebar-border: 0.9 0.01 260;
+    --sidebar-ring: 0.45 0.2 265;
+  }
+
+  .dark {
+    --background: 0.145 0.014 260;
+    --foreground: 0.95 0.01 260;
+    --card: 0.18 0.014 260;
+    --card-foreground: 0.95 0.01 260;
+    --popover: 0.22 0.02 260;
+    --popover-foreground: 0.95 0.01 260;
+
+    --primary: 0.75 0.15 190;
+    --primary-foreground: 0.145 0.014 260;
+
+    --secondary: 0.22 0.02 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.22 0.02 260;
+    /* Dark mode: 0.72 L provides >4.5:1 on dark background (0.145 L) */
+    --muted-foreground: 0.72 0.01 260;
+
+    --accent: 0.75 0.15 190;
+    --accent-foreground: 0.145 0.014 260;
+
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.95 0.01 25;
+
+    /* Lifted for WCAG AA contrast on dark card backgrounds */
+    --success: 0.72 0.18 145;
+    --warning: 0.78 0.15 85;
+
+    --border: 0.28 0.02 260;
+    --input: 0.28 0.02 260;
+    --ring: 0.75 0.15 190;
+
+    --chart-1: 0.75 0.15 190;
+    --chart-2: 0.65 0.18 145;
+    --chart-3: 0.75 0.15 85;
+    --chart-4: 0.55 0.2 25;
+    --chart-5: 0.65 0.18 145;
+
+    --sidebar: 0.18 0.014 260;
+    --sidebar-foreground: 0.95 0.01 260;
+    --sidebar-primary: 0.75 0.15 190;
+    --sidebar-primary-foreground: 0.145 0.014 260;
+    --sidebar-accent: 0.22 0.02 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.28 0.02 260;
+    --sidebar-ring: 0.75 0.15 190;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Accessible badge utilities — WCAG AA compliant on dark card backgrounds */
+  .badge-success {
+    @apply px-2 py-1 rounded-md text-xs font-semibold;
+    background-color: oklch(var(--success) / 0.18);
+    color: oklch(var(--success));
+  }
+
+  .badge-warning {
+    @apply px-2 py-1 rounded-md text-xs font-semibold;
+    background-color: oklch(var(--warning) / 0.15);
+    color: oklch(var(--warning));
+  }
+
+  .badge-destructive {
+    @apply px-2 py-1 rounded-md text-xs font-semibold;
+    background-color: oklch(var(--destructive) / 0.15);
+    color: oklch(var(--destructive));
+  }
+
+  /* Inline text link — underline at rest per WCAG 1.4.1 */
+  .link-inline {
+    @apply text-primary underline underline-offset-2 hover:text-primary/80 transition-colors duration-200;
+  }
+
+  .card-elevated {
+    @apply bg-card shadow-md;
+  }
+
+  .stat-tile {
+    @apply bg-card rounded-lg p-4 border border-border;
+  }
+
+  .cta-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-smooth hover:opacity-90;
+  }
+  /* Product specs table styling */
+  .spec-table {
+    @apply w-full text-sm border-collapse;
+  }
+
+  .spec-table th {
+    @apply bg-muted/40 text-muted-foreground font-semibold text-left px-4 py-3 border-b border-border;
+  }
+
+  .spec-table td {
+    @apply px-4 py-3 border-b border-border;
+  }
+
+  .spec-table tr:hover {
+    @apply bg-muted/20;
+  }
+
+  /* Benchmark display — metric + value in 2-column layout */
+  .benchmark-metric {
+    @apply flex justify-between items-center py-2 px-3 rounded-md bg-card border border-border;
+  }
+
+  .benchmark-label {
+    @apply font-body text-muted-foreground text-sm;
+  }
+
+  .benchmark-value {
+    @apply font-mono text-primary font-semibold text-lg;
+  }
+
+  /* Product hero grid — featured product showcase */
+  .product-hero {
+    @apply relative overflow-hidden rounded-lg border border-border bg-card p-8 space-y-4;
+  }
+
+  /* Blog post card — editorial styling */
+  .blog-post-card {
+    @apply border border-border rounded-lg overflow-hidden hover:border-primary/50 transition-colors duration-200;
+  }
+
+  .blog-post-header {
+    @apply h-48 bg-muted/40 overflow-hidden;
+  }
+
+  .blog-post-content {
+    @apply p-6 space-y-3;
+  }
+
+  .blog-post-date {
+    @apply text-xs font-mono text-muted-foreground;
+  }
+
+  .blog-post-title {
+    @apply font-display text-lg font-semibold group-hover:text-primary transition-colors;
+  }
+
+  .blog-post-excerpt {
+    @apply text-sm text-muted-foreground line-clamp-2;
+  }
+
+  .blog-post-author {
+    @apply text-xs text-muted-foreground flex items-center gap-2 pt-3 border-t border-border;
+  }
+
+  /* Performance tier badges */
+  .badge-performance-tier {
+    @apply px-3 py-1 rounded-md text-xs font-semibold inline-flex items-center gap-1;
+  }
+
+  .badge-tier-entry {
+    @apply bg-muted/30 text-muted-foreground;
+  }
+
+  .badge-tier-mid {
+    @apply bg-primary/20 text-primary;
+  }
+
+  .badge-tier-high {
+    @apply bg-green-500/20 text-green-400;
+  }
+
+  /* Comparison table highlight */
+  .comparison-row {
+    @apply border-b border-border last:border-b-0;
+  }
+
+  .comparison-spec-name {
+    @apply font-semibold text-foreground py-3 px-4 bg-muted/20;
+  }
+
+  .comparison-value {
+    @apply py-3 px-4 text-center;
+  }
+
+  .comparison-value.winner {
+    @apply bg-green-500/10 text-green-400 font-semibold;
+  }
+}

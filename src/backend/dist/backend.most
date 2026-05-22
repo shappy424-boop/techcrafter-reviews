@@ -1,0 +1,638 @@
+// Version: 3.0.0
+type AdjustmentRecordV1__851719437 =
+  {
+    adjustmentType : {#credit; #transfer};
+    adminId : UserId__2049225;
+    amountE8s : E8s__882842133;
+    fromUserId : ?UserId__2049225;
+    id : Nat___967597909;
+    reason : Text___725742492;
+    targetUserId : UserId__2049225;
+    timestamp : Int___592252497
+  };
+type AdjustmentRecord__78719801 =
+  {
+    adjustmentType : {#credit; #deduction; #transfer};
+    adminId : UserId__2049225;
+    amountE8s : Int___592252497;
+    fromUserId : ?UserId__2049225;
+    id : Nat___967597909;
+    reason : Text___725742492;
+    targetUserId : UserId__2049225;
+    timestamp : Int___592252497
+  };
+type AppealStatus__423993380 = {#approved; #pending; #rejected};
+type Appeal__594345390 =
+  {
+    var adminNote : ?Text___725742492;
+    createdAt : Timestamp__817121181;
+    id : Nat___967597909;
+    message : Text___725742492;
+    var resolvedAt : ?Timestamp__817121181;
+    var status : AppealStatus__423993380;
+    userId : UserId__2049225
+  };
+type BenchmarkScore__81598068 =
+  {name : Text; notes : ?Text; score : Nat; unit : Text};
+type BlogCategory__541533666 =
+  {#aiWorkflows; #benchmarks; #creatorGuides; #hardwareTrends; #news};
+type BlogPost__72627970 =
+  {
+    authorId : UserId__158757552;
+    authorName : Text;
+    category : BlogCategory__541533666;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    excerpt : Text;
+    id : Text;
+    imageUrl : ?Text;
+    isFeatured : Bool;
+    isPublished : Bool;
+    readTimeMinutes : Nat;
+    slug : Text;
+    tags : [Text];
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Bool___615893939 = Bool;
+type CampaignId__93627705 = Text___725742492;
+type CampaignInstructions__165249172 =
+  {
+    additionalNotes : ?Text___725742492;
+    audienceTarget : ?Text___725742492;
+    brandName : Text___725742492;
+    brandingRules : Text___725742492;
+    callToAction : ?Text___725742492;
+    clipLength : ?Text___725742492;
+    clipType : ?Text___725742492;
+    exampleClips : ?Text___725742492;
+    excludedContent : ?Text___725742492;
+    hashtags : ?Text___725742492;
+    legalRestrictions : ?Text___725742492;
+    mediaFolderLink : ?Text___725742492;
+    objective : Text___725742492;
+    sourceContentLink : ?Text___725742492;
+    thumbnailGuidance : ?Text___725742492;
+    toneGuidance : ?Text___725742492
+  };
+type CampaignStatus__683114675 = {#active; #closed; #closing; #pendingReview};
+type CampaignType__13719475 = {#clippingOnly; #hybrid; #originalContentOnly};
+type Campaign__409346635 =
+  {
+    advertiserId : UserId__2049225;
+    var budgetE8s : E8s__882842133;
+    var campaignType : CampaignType__13719475;
+    var cpmE8s : E8s__882842133;
+    createdAt : Timestamp__817121181;
+    var eligiblePlatforms : [Text___725742492];
+    var escrowE8s : E8s__882842133;
+    id : CampaignId__93627705;
+    var imageUrl : ?Text___725742492;
+    var instructions : CampaignInstructions__165249172;
+    var isPublic : Bool___615893939;
+    var minViewsPerSubmission : Nat___967597909;
+    var platformFeeE8s : E8s__882842133;
+    var rejectionReason : ?Text___725742492;
+    var spentE8s : E8s__882842133;
+    var status : CampaignStatus__683114675;
+    var submissionFeeE8s : E8s__882842133;
+    var summary : Text___725742492;
+    var title : Text___725742492;
+    var updatedAt : Timestamp__817121181
+  };
+type ChatMessage__74498431 =
+  {
+    authorId : UserId__2049225;
+    content : Text___725742492;
+    id : Nat___967597909;
+    timestamp : Timestamp__817121181
+  };
+type ConnectedAccount__574703536 =
+  {platform : Text___725742492; url : Text___725742492};
+type DataKV___89898323<K, V> =
+  {var count : Nat___967597909; kvs : [var ?(K, V)]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Data___848566656<T> = {var count : Nat___967597909; elements : [var ?T]};
+type DepositArgs__418123286 =
+  {amount : Nat___967597909; fee : Nat___967597909; token : Text___725742492};
+type DepositRecord__1038424255 =
+  {
+    amountE8s : E8s__882842133;
+    feeE8s : E8s__882842133;
+    id : Text___725742492;
+    netE8s : E8s__882842133;
+    principal : UserId__2049225;
+    timestamp : Timestamp__817121181;
+    txId : ?TxId__447383207
+  };
+type DepositResult__199033713 =
+  {#err : SwapPoolError__59007823; #ok : Nat___967597909};
+type E8s__882842133 = Nat___967597909;
+type FlagReport__24441208 =
+  {
+    flaggedByUserId : UserId__2049225;
+    flaggedUserId : UserId__2049225;
+    id : Nat___967597909;
+    reason : Text___725742492;
+    var status : FlagStatus__981330149;
+    timestamp : Timestamp__817121181
+  };
+type FlagStatus__981330149 = {#active; #dismissed};
+type GetTransactionsRequest__90957966 =
+  {length : Nat___967597909; start : Nat___967597909};
+type GetTransactionsResponse__146535670 =
+  {
+    archived_transactions :
+      [{length : Nat___967597909; start : Nat___967597909}];
+    first_index : Nat___967597909;
+    log_length : Nat___967597909;
+    transactions : [Transaction__381777412]
+  };
+type IcpAccountIdentifier__63952372 = Blob;
+type IcpTransferArg__106680822 =
+  {
+    amount : {e8s : Nat64___666211593};
+    created_at_time : ?{timestamp_nanos : Nat64___666211593};
+    fee : {e8s : Nat64___666211593};
+    from_subaccount : ?Blob;
+    memo : Nat64___666211593;
+    to : IcpAccountIdentifier__63952372
+  };
+type IcpTransferError__424159899 =
+  {
+    #BadFee : {expected_fee : {e8s : Nat64___666211593}};
+    #InsufficientFunds : {balance : {e8s : Nat64___666211593}};
+    #TxCreatedInFuture;
+    #TxDuplicate : {duplicate_of : Nat64___666211593};
+    #TxTooOld : {allowed_window_nanos : Nat64___666211593}
+  };
+type IcpTransferResult__1039707635 =
+  {#Err : IcpTransferError__424159899; #Ok : Nat64___666211593};
+type IcrcAccount__692132572 =
+  {owner : Principal___956501385; subaccount : ?Blob};
+type IcrcTransferArg__896190099 =
+  {
+    amount : Nat___967597909;
+    created_at_time : ?Nat64___666211593;
+    fee : ?Nat___967597909;
+    from_subaccount : ?Blob;
+    memo : ?Blob;
+    to : IcrcAccount__692132572
+  };
+type IcrcTransferError__65482281 =
+  {
+    #BadBurn : {min_burn_amount : Nat___967597909};
+    #BadFee : {expected_fee : Nat___967597909};
+    #CreatedInFuture : {ledger_time : Nat64___666211593};
+    #Duplicate : {duplicate_of : Nat___967597909};
+    #GenericError :
+      {error_code : Nat___967597909; message : Text___725742492};
+    #InsufficientFunds : {balance : Nat___967597909};
+    #TemporarilyUnavailable;
+    #TooOld
+  };
+type IcrcTransferResult__412667119 =
+  {#Err : IcrcTransferError__65482281; #Ok : Nat___967597909};
+type IcrcTransfer__706900770 =
+  {
+    amount : Nat___967597909;
+    created_at_time : ?Nat64___666211593;
+    fee : ?Nat___967597909;
+    from : IcrcAccount__692132572;
+    memo : ?Blob;
+    to : IcrcAccount__692132572
+  };
+type Int___592252497 = Int;
+type InternalKV___267101276<K, V> =
+  {
+    children : [var ?NodeKV___143951970<K, V>];
+    data : DataKV___89898323<K, V>
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Internal___972494273<T> =
+  {children : [var ?Node___255332579<T>]; data : Data___848566656<T>};
+type LeafKV___767593644<K, V> = {data : DataKV___89898323<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Leaf___979986847<T> = {data : Data___848566656<T>};
+type Map___118880790<K, V> =
+  {var root : NodeKV___143951970<K, V>; var size : Nat___967597909};
+type MessageId__1001925557 = Nat___967597909;
+type Message__56824888 =
+  {
+    content : Text___725742492;
+    id : MessageId__1001925557;
+    var isRead : Bool___615893939;
+    messageFeeE8s : Nat___967597909;
+    recipientId : UserId__2049225;
+    senderId : UserId__2049225;
+    timestamp : Timestamp__817121181
+  };
+type Nat64___666211593 = Nat64;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Nat___967597909 = Nat;
+type NodeKV___143951970<K, V> =
+  {
+    #internal : InternalKV___267101276<K, V>;
+    #leaf : LeafKV___767593644<K, V>
+  };
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node___255332579<T> =
+  {#internal : Internal___972494273<T>; #leaf : Leaf___979986847<T>};
+type PoolMetadataResult__98878697 =
+  {
+    #err : SwapPoolError__59007823;
+    #ok :
+      {
+        token0 : {address : Text___725742492; standard : Text___725742492};
+        token1 : {address : Text___725742492; standard : Text___725742492}
+      }
+  };
+type PriceRange__390922511 = {#budget; #flagship; #highEnd; #midRange};
+type Principal___956501385 = Principal;
+type ProCon__361727548 = {sentiment : {#con; #pro}; text : Text};
+type ProductCategory__1038133614 = {#gpu; #laptop};
+type ProductReview__36579261 =
+  {
+    authorId : UserId__158757552;
+    benchmarks : [BenchmarkScore__81598068];
+    category : ProductCategory__1038133614;
+    createdAt : Timestamp__301639476;
+    id : Text;
+    imageUrl : ?Text;
+    isFeatured : Bool;
+    isPublished : Bool;
+    price : Nat;
+    priceRange : PriceRange__390922511;
+    proscons : [ProCon__361727548];
+    rating : Nat;
+    recommendedFor : [WorkloadType__362561102];
+    slug : Text;
+    specs : ProductSpecs__718872846;
+    summary : Text;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type ProductSpecs__718872846 =
+  {
+    battery : Text;
+    cpu : Text;
+    display : Text;
+    gpu : Text;
+    price : Text;
+    ram : Text;
+    storage : Text
+  };
+type Queue___685707722<T> =
+  {
+    var blockIndex : Nat___967597909;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat___967597909
+  };
+type RejectionReason__1003181332 =
+  {
+    #brokenLink;
+    #didNotFollowInstructions;
+    #duplicateContent;
+    #insufficientEscrow;
+    #missingBranding;
+    #other : Text___725742492;
+    #suspiciousViews;
+    #wrongContent;
+    #wrongPlatform
+  };
+type Set___802108816<T> =
+  {var root : Node___255332579<T>; var size : Nat___967597909};
+type SubmissionId__363966523 = Text___725742492;
+type SubmissionStatus__280383651 =
+  {#approved; #partiallyApproved; #pending; #rejected};
+type Submission__660586684 =
+  {
+    campaignId : CampaignId__93627705;
+    creatorId : UserId__2049225;
+    var estimatedPayoutE8s : E8s__882842133;
+    id : SubmissionId__363966523;
+    var reviewedAt : ?Timestamp__817121181;
+    var status : SubmissionStatus__280383651;
+    submittedAt : Timestamp__817121181;
+    var totalViews : Nat___967597909;
+    var videos : [VideoItem__638907150]
+  };
+type SwapArgs__681790751 =
+  {
+    amountIn : Text___725742492;
+    amountOutMinimum : Text___725742492;
+    zeroForOne : Bool___615893939
+  };
+type SwapPoolError__59007823 =
+  {
+    #CommonError;
+    #Expired;
+    #InsufficientFunds;
+    #InternalError : Text___725742492;
+    #InvalidToken : Text___725742492;
+    #NotAllowed;
+    #SlippageError;
+    #UnsupportedToken : Text___725742492
+  };
+type SwapResult__353001537 =
+  {#err : SwapPoolError__59007823; #ok : Int___592252497};
+type Text___725742492 = Text;
+type Timestamp__301639476 = Int;
+type Timestamp__817121181 = Int___592252497;
+type Transaction__381777412 =
+  {
+    approve :
+      ?{
+         amount : Nat___967597909;
+         created_at_time : ?Nat64___666211593;
+         expires_at : ?Nat64___666211593;
+         fee : ?Nat___967597909;
+         from : IcrcAccount__692132572;
+         memo : ?Blob;
+         spender : IcrcAccount__692132572
+       };
+    burn :
+      ?{
+         amount : Nat___967597909;
+         created_at_time : ?Nat64___666211593;
+         from : IcrcAccount__692132572;
+         memo : ?Blob
+       };
+    kind : Text___725742492;
+    mint :
+      ?{
+         amount : Nat___967597909;
+         created_at_time : ?Nat64___666211593;
+         memo : ?Blob;
+         to : IcrcAccount__692132572
+       };
+    timestamp : Nat64___666211593;
+    transfer : ?IcrcTransfer__706900770
+  };
+type TxId__447383207 = Text___725742492;
+type UnusedBalanceResult__461541921 =
+  {#err : SwapPoolError__59007823; #ok : UnusedBalance__889183874};
+type UnusedBalance__889183874 =
+  {balance0 : Nat___967597909; balance1 : Nat___967597909};
+type UserId__158757552 = Principal;
+type UserId__2049225 = Principal___956501385;
+type UserProfile__315128327 =
+  {
+    var avatarUrl : ?Text___725742492;
+    var bio : Text___725742492;
+    var connectedAccounts : [ConnectedAccount__574703536];
+    createdAt : Timestamp__817121181;
+    var headline : Text___725742492;
+    var isAdmin : Bool___615893939;
+    var isSuspended : Bool___615893939;
+    var messagePricingE8s : Nat___967597909;
+    principal : UserId__2049225;
+    var suspensionReason : ?Text___725742492;
+    var username : Text___725742492
+  };
+type VideoItem__638907150 =
+  {
+    var payoutE8s : E8s__882842133;
+    var rejectionReason : ?RejectionReason__1003181332;
+    var status : VideoStatus__538744693;
+    url : Text___725742492;
+    viewCount : Nat___967597909
+  };
+type VideoStatus__538744693 = {#approved; #pending; #rejected};
+type WalletRecordV1__749857582 =
+  {
+    var availableE8s : E8s__882842133;
+    depositAddress : Text___725742492;
+    var escrowedE8s : E8s__882842133;
+    var lastKnownBalanceE8s : E8s__882842133;
+    principal : UserId__2049225;
+    var totalEarnedE8s : E8s__882842133;
+    var totalWithdrawnE8s : E8s__882842133
+  };
+type WalletRecordV2__283270362 =
+  {
+    var availableE8s : E8s__882842133;
+    depositAddress : Text___725742492;
+    depositMemo : Nat64___666211593;
+    var escrowedE8s : E8s__882842133;
+    var lastKnownBalanceE8s : E8s__882842133;
+    var lastProcessedTxIndex : Nat___967597909;
+    principal : UserId__2049225;
+    var totalEarnedE8s : E8s__882842133;
+    var totalWithdrawnE8s : E8s__882842133
+  };
+type WalletRecordV3__411746415 =
+  {
+    var availableE8s : E8s__882842133;
+    depositAddress : Text___725742492;
+    depositMemo : Nat64___666211593;
+    var escrowedE8s : E8s__882842133;
+    var icpBalance : E8s__882842133;
+    var lastKnownBalanceE8s : E8s__882842133;
+    var lastProcessedIcpTxIndex : Nat___967597909;
+    var lastProcessedTxIndex : Nat___967597909;
+    principal : UserId__2049225;
+    var totalEarnedE8s : E8s__882842133;
+    var totalWithdrawnE8s : E8s__882842133
+  };
+type WalletRecord__361526326 =
+  {
+    var availableE8s : E8s__882842133;
+    depositAddress : Text___725742492;
+    depositMemo : Nat64___666211593;
+    var escrowedE8s : E8s__882842133;
+    var hasCompletedSwap : Bool___615893939;
+    var icpBalance : E8s__882842133;
+    var lastKnownBalanceE8s : E8s__882842133;
+    var lastProcessedIcpTxIndex : Nat___967597909;
+    var lastProcessedTxIndex : Nat___967597909;
+    principal : UserId__2049225;
+    var totalEarnedE8s : E8s__882842133;
+    var totalWithdrawnE8s : E8s__882842133
+  };
+type WithdrawArgs__502094776 =
+  {amount : Nat___967597909; fee : Nat___967597909; token : Text___725742492};
+type WithdrawResult__919969458 =
+  {#err : SwapPoolError__59007823; #ok : Nat___967597909};
+type WithdrawalRecord__273882325 =
+  {
+    amountE8s : E8s__882842133;
+    id : Text___725742492;
+    principal : UserId__2049225;
+    var status : WithdrawalStatus__962541827;
+    timestamp : Timestamp__817121181;
+    toAddress : Text___725742492;
+    var txId : ?TxId__447383207
+  };
+type WithdrawalStatus__962541827 = {#completed; #failed; #pending};
+type WorkloadType__362561102 =
+  {#aiTraining; #gaming; #generalCreation; #rendering; #videoEditing};
+actor ({
+  in APPEAL_FEE_E8S : Nat___967597909;
+  in CKUSDC_SWAP_LEDGER_ID : Text___725742492;
+  in DEFAULT_MESSAGE_PRICE_E8S : Nat___967597909;
+  in ICP_LEDGER_ID : Text___725742492;
+  in MAX_MESSAGE_PRICE_E8S : Nat___967597909;
+  in MIN_MESSAGE_INTERVAL_NS : Int___592252497;
+  in MIN_MESSAGE_PRICE_E8S : Nat___967597909;
+  in MSG_DEFAULT_PRICE_E8S : Nat___967597909;
+  in MSG_PLATFORM_PCT : Nat___967597909;
+  in MSG_RECIPIENT_PCT : Nat___967597909;
+  in SWAP_COOLDOWN_NS : Int___592252497;
+  in WITHDRAW_COOLDOWN_NS : Int___592252497;
+  in adjustmentLog : Queue___685707722<AdjustmentRecordV1__851719437>;
+  in adjustmentLogV2 : Queue___685707722<AdjustmentRecord__78719801>;
+  in adminRef : {var principal : Principal___956501385};
+  stable admins :
+    {
+      var root : Node__46230540<UserId__158757552, Timestamp__301639476>;
+      var size : Nat__490723111
+    };
+  in appeals : Queue___685707722<Appeal__594345390>;
+  stable blogState : {var nextId : Nat};
+  in campaigns : Map___118880790<CampaignId__93627705, Campaign__409346635>;
+  in canisterId : Principal___956501385;
+  in chatCooldowns : Map___118880790<Text___725742492, Int___592252497>;
+  in chatMessages : Queue___685707722<ChatMessage__74498431>;
+  in ckusdcLedger :
+    actor {
+      icrc1_balance_of :
+        shared IcrcAccount__692132572 -> async Nat___967597909;
+      icrc1_transfer :
+        shared IcrcTransferArg__896190099 ->
+          async IcrcTransferResult__412667119
+    };
+  in ckusdcLedgerAdmin :
+    actor {
+      icrc1_balance_of :
+        shared IcrcAccount__692132572 -> async Nat___967597909
+    };
+  in ckusdcLedgerAdminV2 :
+    actor {
+      icrc1_balance_of :
+        shared IcrcAccount__692132572 -> async Nat___967597909
+    };
+  in ckusdcLedgerV2 :
+    actor {
+      get_transactions :
+        shared GetTransactionsRequest__90957966 ->
+          async GetTransactionsResponse__146535670;
+      icrc1_transfer :
+        shared IcrcTransferArg__896190099 ->
+          async IcrcTransferResult__412667119
+    };
+  in ckusdcLedgerV3 :
+    actor {
+      get_transactions :
+        shared GetTransactionsRequest__90957966 ->
+          async GetTransactionsResponse__146535670;
+      icrc1_balance_of :
+        shared IcrcAccount__692132572 -> async Nat___967597909;
+      icrc1_transfer :
+        shared IcrcTransferArg__896190099 ->
+          async IcrcTransferResult__412667119
+    };
+  in ckusdcLedgerV4 :
+    actor {
+      get_transactions :
+        shared GetTransactionsRequest__90957966 ->
+          async GetTransactionsResponse__146535670;
+      icrc1_balance_of :
+        shared IcrcAccount__692132572 -> async Nat___967597909;
+      icrc1_transfer :
+        shared IcrcTransferArg__896190099 ->
+          async IcrcTransferResult__412667119
+    };
+  in deposits : Queue___685707722<DepositRecord__1038424255>;
+  in flagDailyCounts :
+    Map___118880790<UserId__2049225, (Nat___967597909, Nat___967597909)>;
+  in flags : Queue___685707722<FlagReport__24441208>;
+  in icpLedger :
+    actor {
+      get_transactions :
+        shared GetTransactionsRequest__90957966 ->
+          async GetTransactionsResponse__146535670;
+      icrc1_balance_of :
+        shared IcrcAccount__692132572 -> async Nat___967597909;
+      icrc1_transfer :
+        shared IcrcTransferArg__896190099 ->
+          async IcrcTransferResult__412667119
+    };
+  in icpLedgerLegacy :
+    actor {
+      transfer :
+        shared IcpTransferArg__106680822 ->
+          async IcpTransferResult__1039707635
+    };
+  in lastMessageTime : Map___118880790<Text___725742492, Int___592252497>;
+  in memoCounter : {var value : Nat64___666211593};
+  in messagePrices : Map___118880790<UserId__2049225, Nat___967597909>;
+  in migrationDone : {var value : Bool___615893939};
+  in nextAdjustmentId : {var value : Nat___967597909};
+  in nextAppealId : {var value : Nat___967597909};
+  in nextChatMessageId : {var value : Nat___967597909};
+  in nextFlagId : {var value : Nat___967597909};
+  in nextPrivateMessageId : {var value : Nat___967597909};
+  stable posts :
+    {
+      var root : Node__46230540<Text, BlogPost__72627970>;
+      var size : Nat__490723111
+    };
+  in privateMessages : Queue___685707722<Message__56824888>;
+  in profiles : Map___118880790<UserId__2049225, UserProfile__315128327>;
+  stable reviewState : {var nextId : Nat};
+  stable reviews :
+    {
+      var root : Node__46230540<Text, ProductReview__36579261>;
+      var size : Nat__490723111
+    };
+  in submissions :
+    Map___118880790<SubmissionId__363966523, Submission__660586684>;
+  in swapCooldowns : Map___118880790<Text___725742492, Int___592252497>;
+  in swapPool :
+    actor {
+      deposit :
+        shared DepositArgs__418123286 -> async DepositResult__199033713;
+      getUserUnusedBalance :
+        shared Principal___956501385 -> async UnusedBalanceResult__461541921;
+      metadata : shared () -> async PoolMetadataResult__98878697;
+      swap : shared SwapArgs__681790751 -> async SwapResult__353001537;
+      withdraw :
+        shared WithdrawArgs__502094776 -> async WithdrawResult__919969458
+    };
+  in totalAdminDeductionsE8s : {var value : Nat___967597909};
+  in totalPlatformFeesCollectedE8s : {var value : Nat___967597909};
+  in usedVideoUrls :
+    Map___118880790<CampaignId__93627705, Set___802108816<Text___725742492>>;
+  in wallets : Map___118880790<UserId__2049225, WalletRecordV1__749857582>;
+  in walletsV2 : Map___118880790<UserId__2049225, WalletRecordV2__283270362>;
+  in walletsV3 : Map___118880790<UserId__2049225, WalletRecordV3__411746415>;
+  in walletsV4 : Map___118880790<UserId__2049225, WalletRecord__361526326>;
+  in withdrawCkusdcCooldowns :
+    Map___118880790<Text___725742492, Int___592252497>;
+  in withdrawIcpCooldowns :
+    Map___118880790<Text___725742492, Int___592252497>;
+  in withdrawals : Queue___685707722<WithdrawalRecord__273882325>
+}, {
+  stable admins :
+    {
+      var root : Node__46230540<UserId__158757552, Timestamp__301639476>;
+      var size : Nat__490723111
+    };
+  stable blogState : {var nextId : Nat};
+  stable posts :
+    {
+      var root : Node__46230540<Text, BlogPost__72627970>;
+      var size : Nat__490723111
+    };
+  stable reviewState : {var nextId : Nat};
+  stable reviews :
+    {
+      var root : Node__46230540<Text, ProductReview__36579261>;
+      var size : Nat__490723111
+    }
+}) ;
